@@ -1,4 +1,4 @@
-const CACHE_NAME = "aurashot-v2";
+const CACHE_NAME = "aurashot-v3-locked";
 const ASSETS = ["./", "./index.html", "./styles.css", "./config.js", "./license.js", "./app.js"];
 
 self.addEventListener("install", e => {
