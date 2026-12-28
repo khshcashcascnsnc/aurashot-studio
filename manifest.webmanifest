@@ -1,0 +1,16 @@
+{
+  "name": "AuraShot Studio",
+  "short_name": "AuraShot",
+  "description": "Turn screenshots and code into studio-grade visuals.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#080a12",
+  "theme_color": "#7c3aed",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    }
+  ]
+}
