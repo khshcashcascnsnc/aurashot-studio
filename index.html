@@ -41,7 +41,7 @@
         <button id="installPwaBtn" class="btn btn-ghost btn-sm hidden" data-i18n="install_pwa">Cài Web App</button>
         <button id="openLicenseBtn" class="license-pill" type="button">
           <span class="status-dot" id="licenseDot"></span>
-          <span id="licenseBadgeText">FREE • Nhập Key Pro</span>
+          <span id="licenseBadgeText">🔒 ĐANG KHÓA • Nhập Key Mở Khóa</span>
         </button>
       </div>
     </div>
@@ -59,8 +59,8 @@
         Dán ảnh (Ctrl+V), vẽ mũi tên chú thích, làm mờ thông tin nhạy cảm và xuất ảnh 4K sắc nét cho bài đăng mạng xã hội, tài liệu & landing page.
       </p>
       <div class="hero-ctas">
-        <a href="#studio" class="btn btn-primary" data-i18n="hero_try">Dùng thử miễn phí ngay</a>
-        <a href="#pricing" class="btn btn-secondary" data-i18n="hero_buy">Mua Key Mở Khóa Pro ($9)</a>
+        <a href="#studio" class="btn btn-secondary" data-i18n="hero_try">Xem trước giao diện</a>
+        <a href="#pricing" class="btn btn-primary btn-glow" data-i18n="hero_buy">🔑 Mua License Key Mở Khóa ($9)</a>
       </div>
     </div>
   </section>
@@ -117,7 +117,7 @@
         <div class="control-group">
           <div class="label-row">
             <label class="group-label" data-i18n="lbl_bg">Màu nền Studio</label>
-            <span class="hint-tag" id="bgProHint">4 Free • 8 Pro</span>
+            <span class="hint-tag" id="bgProHint">12 Studio Presets (Key Required)</span>
           </div>
           <div class="swatch-grid" id="bgSwatches"></div>
         </div>
@@ -138,7 +138,7 @@
         <div class="control-group">
           <label class="group-label" data-i18n="lbl_ratio">Tỉ lệ khung hình</label>
           <select id="ratioSelect" class="select-input">
-            <option value="auto">Tự động khít nội dung (Free)</option>
+            <option value="auto">Tự động khít nội dung</option>
             <option value="16:9">16:9 — Twitter / X / YouTube</option>
             <option value="4:3">4:3 — Dribbble / Product Hunt (PRO 🔒)</option>
             <option value="1:1">1:1 — Instagram / LinkedIn (PRO 🔒)</option>
@@ -198,7 +198,7 @@
           </div>
 
           <div class="tool-right">
-            <span class="res-badge" id="qualityIndicator">1x Standard • Có Watermark</span>
+            <span class="res-badge" id="qualityIndicator">🔒 Đang khóa xuất file • Cần License Key</span>
           </div>
         </div>
 
@@ -207,19 +207,16 @@
           <canvas id="studioCanvas" width="1200" height="780"></canvas>
         </div>
 
-        <!-- Export Bar -->
+        <!-- Export Bar (100% Paid License Key Required) -->
         <div class="export-bar">
           <div class="export-left">
-            <button id="exportFreeBtn" class="btn btn-secondary" type="button" data-i18n="btn_export_free">
-              Tải ảnh 1x (Bản Free - Có dấu)
-            </button>
-            <button id="copyClipboardBtn" class="btn btn-ghost" type="button" data-i18n="btn_copy">
-              Copy ảnh vào Clipboard
+            <button id="copyClipboardBtn" class="btn btn-secondary" type="button" data-i18n="btn_copy">
+              🔒 Copy ảnh 4K vào Clipboard (Cần Key)
             </button>
           </div>
           <div class="export-right">
             <button id="exportProBtn" class="btn btn-primary btn-glow" type="button">
-              <span id="exportProBtnText" data-i18n="btn_export_pro">✦ Xuất ảnh 4K Ultra Không Dấu (PRO)</span>
+              <span id="exportProBtnText" data-i18n="btn_export_pro">🔑 Nhập Key / Mua Key để Xuất ảnh 4K</span>
             </button>
           </div>
         </div>
@@ -234,20 +231,20 @@
         <span class="pro-chip">CHROME & EDGE EXTENSION APP</span>
         <h2 data-i18n="ext_title">Cài đặt AuraShot Extension App — Chụp mọi trang web chỉ với 1 cú click</h2>
         <p data-i18n="ext_desc">
-          Không cần cắt dán thủ công! Bấm biểu tượng AuraShot trên thanh trình duyệt để chụp tức thì tab hiện tại, che mờ số tài khoản/email nhạy cảm và đóng khung đẹp mắt. Tải cài đặt miễn phí, mở khóa tính năng Pro bằng <strong>Key cho App</strong>.
+          Bấm biểu tượng AuraShot trên thanh trình duyệt để chụp tức thì tab hiện tại, che mờ số tài khoản/email nhạy cảm và đóng khung đẹp mắt. Bộ cài đặt <code>.zip</code> và mã <strong>App License Key</strong> được hệ thống Gumroad giao tự động ngay sau khi thanh toán.
         </p>
         <div class="ext-steps">
-          <span data-i18n="ext_step1">1. Tải gói cài đặt (.zip) & giải nén</span>
-          <span data-i18n="ext_step2">2. Mở <code>chrome://extensions</code> → Bật Developer Mode → Load unpacked</span>
-          <span data-i18n="ext_step3">3. Nhập App License Key để mở khóa 4K không dấu</span>
+          <span data-i18n="ext_step1">1. Thanh toán $9 trên Gumroad để nhận gói cài (.zip) + Mã Key riêng</span>
+          <span data-i18n="ext_step2">2. Mở <code>chrome://extensions</code> → Developer Mode → Load unpacked</span>
+          <span data-i18n="ext_step3">3. Dán mã App License Key để mở khóa sử dụng (Tối đa 2 máy)</span>
         </div>
       </div>
       <div class="ext-cta">
-        <a href="downloads/aurashot-extension-app.zip" download class="btn btn-primary btn-block" data-i18n="btn_dl_ext">
-          ⬇ Tải Extension App (Bản Free)
+        <a id="extDirectBuyLink" href="https://tantrum46.gumroad.com/l/aurashot-app-pro" target="_blank" rel="noopener" class="btn btn-primary btn-glow btn-block" data-i18n="btn_dl_ext">
+          🛒 Mua Bộ Cài Extension App + Key ($9)
         </a>
-        <a href="#pricing" class="btn btn-secondary btn-block mt-10" data-i18n="btn_buy_app_key">
-          🔑 Mua Key cho App ($9)
+        <a href="https://tantrum46.gumroad.com/l/aurashot-bundle-pro" target="_blank" rel="noopener" class="btn btn-secondary btn-block mt-10" data-i18n="btn_buy_app_key">
+          ✦ Mua Combo Cả Web + App ($15)
         </a>
       </div>
     </div>
