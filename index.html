@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AuraShot Studio — Turn Screenshots & Code into Stunning Visuals</title>
+  <meta name="description" content="Create studio-grade product mockups, annotated screenshots, and code cards in seconds. Available on Web & Chrome Extension." />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <meta name="theme-color" content="#0b0d17" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Top Navigation -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#" class="brand">
+        <span class="brand-logo" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <rect x="2" y="2" width="20" height="20" rx="6" fill="url(#g1)"/>
+            <rect x="6" y="7" width="12" height="10" rx="2.5" stroke="#fff" stroke-width="1.8"/>
+            <circle cx="9" cy="10" r="1" fill="#fff"/>
+            <defs>
+              <linearGradient id="g1" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#7C3AED"/>
+                <stop offset="1" stop-color="#06B6D4"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </span>
+        <span class="brand-text">AuraShot <span class="brand-sub">Studio</span></span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#studio" data-i18n="nav_studio">Trình thiết kế</a>
+        <a href="#extension" data-i18n="nav_app">Tải Extension App</a>
+        <a href="#pricing" data-i18n="nav_pricing">Mua License Key</a>
+      </nav>
+
+      <div class="topbar-actions">
+        <button id="langToggle" class="btn btn-ghost btn-sm" title="Switch Language">EN / VI</button>
+        <button id="installPwaBtn" class="btn btn-ghost btn-sm hidden" data-i18n="install_pwa">Cài Web App</button>
+        <button id="openLicenseBtn" class="license-pill" type="button">
+          <span class="status-dot" id="licenseDot"></span>
+          <span id="licenseBadgeText">FREE • Nhập Key Pro</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container hero-inner">
+      <div class="hero-tag">
+        <span class="spark">✦</span>
+        <span data-i18n="hero_badge">Web Studio + Chrome Extension App • Bảo mật bằng License Key</span>
+      </div>
+      <h1 data-i18n="hero_title">Biến ảnh chụp màn hình & đoạn code thành khung ảnh triệu view trong 3 giây</h1>
+      <p class="hero-subtitle" data-i18n="hero_sub">
+        Dán ảnh (Ctrl+V), vẽ mũi tên chú thích, làm mờ thông tin nhạy cảm và xuất ảnh 4K sắc nét cho bài đăng mạng xã hội, tài liệu & landing page.
+      </p>
+      <div class="hero-ctas">
+        <a href="#studio" class="btn btn-primary" data-i18n="hero_try">Dùng thử miễn phí ngay</a>
+        <a href="#pricing" class="btn btn-secondary" data-i18n="hero_buy">Mua Key Mở Khóa Pro ($9)</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Interactive Studio -->
+  <main id="studio" class="studio-section container">
+    <div class="studio-grid">
+      <!-- Left Control Sidebar -->
+      <aside class="panel controls-panel">
+        <!-- Mode Switcher -->
+        <div class="control-group">
+          <label class="group-label" data-i18n="lbl_mode">Chế độ tạo ảnh</label>
+          <div class="segmented" role="tablist">
+            <button class="seg-btn active" data-mode="image" data-i18n="mode_img">Ảnh chụp</button>
+            <button class="seg-btn" data-mode="code" data-i18n="mode_code">Khung Code</button>
+            <button class="seg-btn" data-mode="card" data-i18n="mode_card">Thẻ Social</button>
+          </div>
+        </div>
+
+        <!-- Mode: Image Input -->
+        <div id="imageInputs" class="control-group">
+          <label class="group-label" data-i18n="lbl_source">Nguồn ảnh (Kéo thả hoặc Ctrl+V)</label>
+          <div class="upload-row">
+            <label class="btn btn-secondary btn-block upload-btn">
+              <input type="file" id="imageUpload" accept="image/*" hidden />
+              <span data-i18n="btn_upload">Tải ảnh lên từ máy</span>
+            </label>
+            <button id="resetSampleBtn" class="btn btn-ghost btn-sm" type="button" data-i18n="btn_sample">Ảnh mẫu</button>
+          </div>
+        </div>
+
+        <!-- Mode: Code Input -->
+        <div id="codeInputs" class="control-group hidden">
+          <label class="group-label" data-i18n="lbl_code">Nội dung mã nguồn</label>
+          <input type="text" id="windowTitleInput" class="text-input mb-8" value="verifyLicense.ts — AuraShot" placeholder="Tên file..." />
+          <textarea id="codeTextarea" class="code-textarea" rows="6" spellcheck="false">export async function unlockPro(key: string) {
+  const res = await verifyGumroadLicense(key);
+  if (res.uses > 2) {
+    throw new Error("Device limit reached (2/2)");
+  }
+  return { pro: true, exportQuality: "4K_ULTRA" };
+}</textarea>
+        </div>
+
+        <!-- Mode: Social Card Input -->
+        <div id="cardInputs" class="control-group hidden">
+          <label class="group-label" data-i18n="lbl_card">Nội dung thẻ thông báo</label>
+          <input type="text" id="cardTagInput" class="text-input mb-8" value="NEW RELEASE v2.4" />
+          <input type="text" id="cardHeadlineInput" class="text-input mb-8" value="Ra mắt tính năng xuất ảnh 4K & Chống lộ dữ liệu" />
+          <textarea id="cardBodyInput" class="code-textarea" rows="3">Tạo ảnh sản phẩm chuyên nghiệp chỉ trong vài giây trên cả trình duyệt Web và Chrome Extension.</textarea>
+        </div>
+
+        <!-- Backgrounds -->
+        <div class="control-group">
+          <div class="label-row">
+            <label class="group-label" data-i18n="lbl_bg">Màu nền Studio</label>
+            <span class="hint-tag" id="bgProHint">4 Free • 8 Pro</span>
+          </div>
+          <div class="swatch-grid" id="bgSwatches"></div>
+        </div>
+
+        <!-- Window Frame -->
+        <div class="control-group">
+          <label class="group-label" data-i18n="lbl_frame">Khung cửa sổ</label>
+          <select id="frameSelect" class="select-input">
+            <option value="macos-dark">macOS Dark Studio</option>
+            <option value="macos-light">macOS Clean Light</option>
+            <option value="win11">Windows 11 Glass</option>
+            <option value="glass">Glassmorphism Border</option>
+            <option value="none">Không khung (Chỉ đổ bóng)</option>
+          </select>
+        </div>
+
+        <!-- Aspect Ratio -->
+        <div class="control-group">
+          <label class="group-label" data-i18n="lbl_ratio">Tỉ lệ khung hình</label>
+          <select id="ratioSelect" class="select-input">
+            <option value="auto">Tự động khít nội dung (Free)</option>
+            <option value="16:9">16:9 — Twitter / X / YouTube</option>
+            <option value="4:3">4:3 — Dribbble / Product Hunt (PRO 🔒)</option>
+            <option value="1:1">1:1 — Instagram / LinkedIn (PRO 🔒)</option>
+          </select>
+        </div>
+
+        <!-- Sliders -->
+        <div class="control-group sliders-box">
+          <div class="slider-item">
+            <div class="label-row">
+              <span data-i18n="lbl_padding">Viền lề (Padding)</span>
+              <span id="paddingVal">64px</span>
+            </div>
+            <input type="range" id="paddingRange" min="20" max="140" value="64" />
+          </div>
+          <div class="slider-item">
+            <div class="label-row">
+              <span data-i18n="lbl_radius">Bo góc (Radius)</span>
+              <span id="radiusVal">16px</span>
+            </div>
+            <input type="range" id="radiusRange" min="0" max="36" value="16" />
+          </div>
+          <div class="slider-item">
+            <div class="label-row">
+              <span data-i18n="lbl_shadow">Độ sâu bóng đổ</span>
+              <span id="shadowVal">70%</span>
+            </div>
+            <input type="range" id="shadowRange" min="0" max="100" value="70" />
+          </div>
+        </div>
+
+        <!-- Custom Brand Watermark (Pro) -->
+        <div class="control-group">
+          <div class="label-row">
+            <label class="group-label" data-i18n="lbl_brand">Chữ ký thương hiệu riêng</label>
+            <span class="pro-chip">PRO</span>
+          </div>
+          <input type="text" id="customWatermarkInput" class="text-input" placeholder="@yourbrand.com (Mở khóa Pro để gắn)" />
+        </div>
+      </aside>
+
+      <!-- Right Canvas Stage -->
+      <div class="stage-wrapper">
+        <!-- Annotation Toolbar -->
+        <div class="stage-toolbar">
+          <div class="tool-left">
+            <span class="tool-caption" data-i18n="lbl_tools">Công cụ vẽ lên ảnh:</span>
+            <button class="tool-btn active" data-tool="none" type="button" data-i18n="tool_move">Xem</button>
+            <button class="tool-btn" data-tool="arrow" type="button" data-i18n="tool_arrow">↗ Mũi tên</button>
+            <button class="tool-btn" data-tool="box" type="button" data-i18n="tool_box">▢ Khung nhấn</button>
+            <button class="tool-btn" data-tool="blur" type="button">
+              <span data-i18n="tool_blur">▦ Che mờ thông tin</span>
+              <span class="pro-mini" id="blurProTag">PRO</span>
+            </button>
+            <button id="undoAnnotBtn" class="tool-btn" type="button" title="Hoàn tác">↶</button>
+            <button id="clearAnnotBtn" class="tool-btn" type="button" title="Xóa hết nét vẽ">✕</button>
+          </div>
+
+          <div class="tool-right">
+            <span class="res-badge" id="qualityIndicator">1x Standard • Có Watermark</span>
+          </div>
+        </div>
+
+        <!-- Live Canvas Preview -->
+        <div class="canvas-viewport" id="dropZone">
+          <canvas id="studioCanvas" width="1200" height="780"></canvas>
+        </div>
+
+        <!-- Export Bar -->
+        <div class="export-bar">
+          <div class="export-left">
+            <button id="exportFreeBtn" class="btn btn-secondary" type="button" data-i18n="btn_export_free">
+              Tải ảnh 1x (Bản Free - Có dấu)
+            </button>
+            <button id="copyClipboardBtn" class="btn btn-ghost" type="button" data-i18n="btn_copy">
+              Copy ảnh vào Clipboard
+            </button>
+          </div>
+          <div class="export-right">
+            <button id="exportProBtn" class="btn btn-primary btn-glow" type="button">
+              <span id="exportProBtnText" data-i18n="btn_export_pro">✦ Xuất ảnh 4K Ultra Không Dấu (PRO)</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Extension App Download Banner -->
+  <section id="extension" class="ext-section container">
+    <div class="ext-card">
+      <div class="ext-info">
+        <span class="pro-chip">CHROME & EDGE EXTENSION APP</span>
+        <h2 data-i18n="ext_title">Cài đặt AuraShot Extension App — Chụp mọi trang web chỉ với 1 cú click</h2>
+        <p data-i18n="ext_desc">
+          Không cần cắt dán thủ công! Bấm biểu tượng AuraShot trên thanh trình duyệt để chụp tức thì tab hiện tại, che mờ số tài khoản/email nhạy cảm và đóng khung đẹp mắt. Tải cài đặt miễn phí, mở khóa tính năng Pro bằng <strong>Key cho App</strong>.
+        </p>
+        <div class="ext-steps">
+          <span data-i18n="ext_step1">1. Tải gói cài đặt (.zip) & giải nén</span>
+          <span data-i18n="ext_step2">2. Mở <code>chrome://extensions</code> → Bật Developer Mode → Load unpacked</span>
+          <span data-i18n="ext_step3">3. Nhập App License Key để mở khóa 4K không dấu</span>
+        </div>
+      </div>
+      <div class="ext-cta">
+        <a href="downloads/aurashot-extension-app.zip" download class="btn btn-primary btn-block" data-i18n="btn_dl_ext">
+          ⬇ Tải Extension App (Bản Free)
+        </a>
+        <a href="#pricing" class="btn btn-secondary btn-block mt-10" data-i18n="btn_buy_app_key">
+          🔑 Mua Key cho App ($9)
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing / License Key Section -->
+  <section id="pricing" class="pricing-section container">
+    <div class="section-head">
+      <h2 data-i18n="price_title">Chọn Gói Mã Kích Hoạt (License Key)</h2>
+      <p data-i18n="price_sub">
+        Thanh toán an toàn 1 lần duy nhất • Tự động nhận mã Key ngay lập tức qua email • Giới hạn bảo mật tối đa 2 thiết bị / Key.
+      </p>
+    </div>
+
+    <div class="pricing-grid">
+      <!-- Card 1: Web Key -->
+      <div class="price-card">
+        <div class="plan-badge" data-i18n="plan_web_tag">KEY CHO WEB</div>
+        <h3>AuraShot Web Pro Key</h3>
+        <div class="price-row">
+          <span class="price-amount" id="webPriceText">$9</span>
+          <span class="price-period" data-i18n="one_time">/ mua 1 lần trọn đời</span>
+        </div>
+        <ul class="plan-features">
+          <li data-i18n="feat_w1">✓ Xóa hoàn toàn Watermark AuraShot trên Web</li>
+          <li data-i18n="feat_w2">✓ Xuất ảnh độ phân giải 4K Ultra HD siêu nét</li>
+          <li data-i18n="feat_w3">✓ Mở khóa toàn bộ 12 màu nền Studio & Tỉ lệ MXH</li>
+          <li data-i18n="feat_w4">✓ Công cụ che mờ thông tin nhạy cảm & Gắn logo riêng</li>
+          <li data-i18n="feat_w5">✓ Kích hoạt tối đa trên 2 máy (Chống chia sẻ lậu)</li>
+        </ul>
+        <a id="buyWebKeyLink" href="https://gumroad.com" target="_blank" rel="noopener" class="btn btn-secondary btn-block" data-i18n="btn_buy_web">
+          Mua Key cho Web ($9)
+        </a>
+      </div>
+
+      <!-- Card 2: All-Access Bundle Key (Featured) -->
+      <div class="price-card featured">
+        <div class="popular-ribbon" data-i18n="most_popular">TIẾT KIỆM NHẤT • COMBO</div>
+        <div class="plan-badge accent" data-i18n="plan_bundle_tag">1 KEY MỞ KHÓA CẢ WEB + APP</div>
+        <h3>All-Access Master Key</h3>
+        <div class="price-row">
+          <span class="price-amount" id="bundlePriceText">$15</span>
+          <span class="price-period" data-i18n="one_time">/ mua 1 lần trọn đời</span>
+        </div>
+        <ul class="plan-features">
+          <li data-i18n="feat_b1">✦ Dùng chung 1 mã Key cho cả Web Studio & Extension App</li>
+          <li data-i18n="feat_b2">✦ Chụp trang web 1-Click + Xuất ảnh 4K không dính dấu</li>
+          <li data-i18n="feat_b3">✦ Toàn bộ khung nền cao cấp, che mờ bảo mật & gắn thương hiệu</li>
+          <li data-i18n="feat_b4">✦ Cài đặt như phần mềm Desktop (PWA) & Chrome/Edge</li>
+          <li data-i18n="feat_b5">✦ Miễn phí mọi bản cập nhật tính năng về sau</li>
+        </ul>
+        <a id="buyBundleKeyLink" href="https://gumroad.com" target="_blank" rel="noopener" class="btn btn-primary btn-glow btn-block" data-i18n="btn_buy_bundle">
+          Mua Combo Key Web + App ($15)
+        </a>
+      </div>
+
+      <!-- Card 3: App Key -->
+      <div class="price-card">
+        <div class="plan-badge" data-i18n="plan_app_tag">KEY CHO EXTENSION APP</div>
+        <h3>AuraShot App Pro Key</h3>
+        <div class="price-row">
+          <span class="price-amount" id="appPriceText">$9</span>
+          <span class="price-period" data-i18n="one_time">/ mua 1 lần trọn đời</span>
+        </div>
+        <ul class="plan-features">
+          <li data-i18n="feat_a1">✓ Mở khóa bản Pro trên Chrome / Edge Extension App</li>
+          <li data-i18n="feat_a2">✓ Chụp nhanh toàn bộ khung nhìn trang web 1-Click</li>
+          <li data-i18n="feat_a3">✓ Xóa Watermark & Xuất file PNG 4K trực tiếp trong App</li>
+          <li data-i18n="feat_a4">✓ Che mờ thông tin nhạy cảm & vẽ mũi tên nhanh</li>
+          <li data-i18n="feat_a5">✓ Kích hoạt tối đa trên 2 thiết bị trình duyệt</li>
+        </ul>
+        <a id="buyAppKeyLink" href="https://gumroad.com" target="_blank" rel="noopener" class="btn btn-secondary btn-block" data-i18n="btn_buy_app">
+          Mua Key cho App ($9)
+        </a>
+      </div>
+    </div>
+
+    <div class="already-bought">
+      <span data-i18n="have_key_q">Bạn đã mua và nhận được mã License Key từ Gumroad?</span>
+      <button id="openLicenseBottomBtn" class="link-btn" type="button" data-i18n="enter_key_now">Bấm vào đây để nhập mã kích hoạt →</button>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>© 2026 AuraShot Studio. Protected by Automated Gumroad License Verification.</span>
+      <span id="deviceIdFooter" class="mono-dim"></span>
+    </div>
+  </footer>
+
+  <!-- License Key Modal -->
+  <div id="licenseModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 data-i18n="modal_title">Kích hoạt bản quyền AuraShot Pro</h3>
+        <button id="closeModalBtn" class="icon-close" type="button" aria-label="Close">✕</button>
+      </div>
+
+      <!-- Active State -->
+      <div id="licenseActiveBox" class="license-active-box hidden">
+        <div class="active-badge">✓ PRO LICENSE ĐÃ KÍCH HOẠT</div>
+        <p class="active-meta">
+          <span>Key: <strong id="activeMaskedKey"></strong></span> •
+          <span>Thiết bị: <strong id="activeDeviceCount"></strong></span>
+        </p>
+        <button id="deactivateKeyBtn" class="btn btn-ghost btn-sm" type="button" data-i18n="btn_deactivate">Gỡ mã khỏi trình duyệt này</button>
+      </div>
+
+      <!-- Input Form -->
+      <div id="licenseFormBox">
+        <p class="modal-desc" data-i18n="modal_desc">
+          Dán mã License Key bạn nhận được sau khi thanh toán trên Gumroad (Gói <strong>Web Pro Key</strong> hoặc <strong>Combo Master Key</strong>). Mỗi mã được bảo vệ tối đa <strong>2 thiết bị</strong>.
+        </p>
+        <input
+          type="text"
+          id="licenseKeyInput"
+          class="text-input key-input"
+          placeholder="XXXXXXXX-XXXXXXXX-XXXXXXXX-XXXXXXXX"
+          autocomplete="off"
+          spellcheck="false"
+        />
+        <div id="licenseMsg" class="license-msg hidden"></div>
+        <div class="modal-actions">
+          <button id="activateKeySubmitBtn" class="btn btn-primary btn-block" type="button" data-i18n="btn_verify_key">
+            Xác thực & Mở khóa Pro ngay
+          </button>
+        </div>
+        <div class="modal-buy-links">
+          <span data-i18n="no_key_yet">Chưa có mã kích hoạt?</span>
+          <a id="modalBuyWebLink" href="#pricing" data-i18n="modal_get_key">Mua mã Key tự động ($9) →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="config.js"></script>
+  <script src="license.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
