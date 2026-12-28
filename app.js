@@ -28,8 +28,8 @@
       hero_badge: "Web Studio + Chrome Extension App • Bảo mật bằng License Key",
       hero_title: "Biến ảnh chụp màn hình & đoạn code thành khung ảnh triệu view trong 3 giây",
       hero_sub: "Dán ảnh (Ctrl+V), vẽ mũi tên chú thích, làm mờ thông tin nhạy cảm và xuất ảnh 4K sắc nét cho bài đăng mạng xã hội, tài liệu & landing page.",
-      hero_try: "Dùng thử miễn phí ngay",
-      hero_buy: "Mua Key Mở Khóa Pro ($9)",
+      hero_try: "Xem trước giao diện",
+      hero_buy: "🔑 Mua License Key Mở Khóa ($9)",
       lbl_mode: "Chế độ tạo ảnh",
       mode_img: "Ảnh chụp",
       mode_code: "Khung Code",
@@ -51,13 +51,12 @@
       tool_arrow: "↗ Mũi tên",
       tool_box: "▢ Khung nhấn",
       tool_blur: "▦ Che mờ thông tin",
-      btn_export_free: "Tải ảnh 1x (Bản Free - Có dấu)",
-      btn_copy: "Copy ảnh vào Clipboard",
-      btn_export_pro: "✦ Xuất ảnh 4K Ultra Không Dấu (PRO)",
-      ext_title: "Cài đặt AuraShot Extension App — Chụp mọi trang web chỉ với 1 cú click",
-      ext_desc: "Không cần cắt dán thủ công! Bấm biểu tượng AuraShot trên thanh trình duyệt để chụp tức thì tab hiện tại, che mờ số tài khoản/email nhạy cảm và đóng khung đẹp mắt.",
-      btn_dl_ext: "⬇ Tải Extension App (Bản Free)",
-      btn_buy_app_key: "🔑 Mua Key cho App ($9)",
+      btn_copy: "Copy ảnh 4K vào Clipboard",
+      btn_export_pro: "✦ Xuất ảnh 4K Ultra HD (Cần License Key)",
+      ext_title: "AuraShot Extension App — Chụp mọi trang web chỉ với 1 cú click (Bản quyền)",
+      ext_desc: "Thanh toán trên Gumroad để nhận ngay gói cài đặt Extension (.zip) kèm mã App License Key mở khóa độc quyền (tối đa 2 máy).",
+      btn_dl_ext: "🛒 Mua Extension App + Key ($9)",
+      btn_buy_app_key: "✦ Mua Combo Web + App ($15)",
       price_title: "Chọn Gói Mã Kích Hoạt (License Key)",
       price_sub: "Thanh toán an toàn 1 lần duy nhất • Tự động nhận mã Key ngay lập tức • Giới hạn bảo mật tối đa 2 thiết bị / Key.",
       one_time: "/ mua 1 lần trọn đời",
@@ -68,8 +67,8 @@
       enter_key_now: "Bấm vào đây để nhập mã kích hoạt →",
       modal_title: "Kích hoạt bản quyền AuraShot Pro",
       btn_verify_key: "Xác thực & Mở khóa Pro ngay",
-      free_pill: "FREE • Nhập Key Pro",
-      pro_pill: "PRO ĐÃ MỞ KHÓA"
+      free_pill: "🔒 ĐANG KHÓA • Nhập Key",
+      pro_pill: "✓ ĐÃ MỞ KHÓA PRO"
     },
     en: {
       nav_studio: "Studio Editor",
@@ -79,8 +78,8 @@
       hero_badge: "Web Studio + Chrome Extension App • License-Key Protected",
       hero_title: "Turn rough screenshots & code into studio-grade visuals in 3 seconds",
       hero_sub: "Paste screenshots (Ctrl+V), draw callout arrows, redact sensitive data, and export crisp 4K visuals for social media, docs & product launches.",
-      hero_try: "Try Studio Free",
-      hero_buy: "Get Pro License Key ($9)",
+      hero_try: "Live Preview",
+      hero_buy: "🔑 Buy License Key ($9)",
       lbl_mode: "Content Mode",
       mode_img: "Screenshot",
       mode_code: "Code Card",
@@ -102,13 +101,12 @@
       tool_arrow: "↗ Arrow",
       tool_box: "▢ Highlight",
       tool_blur: "▦ Redact / Blur",
-      btn_export_free: "Download 1x (Free - Watermarked)",
-      btn_copy: "Copy to Clipboard",
-      btn_export_pro: "✦ Export 4K Ultra No-Watermark (PRO)",
-      ext_title: "Install AuraShot Extension App — 1-Click Live Webpage Capture",
-      ext_desc: "Capture any browser tab in one click, blur sensitive emails or keys, wrap in sleek frames, and export clean 4K PNGs.",
-      btn_dl_ext: "⬇ Download Extension App (Free)",
-      btn_buy_app_key: "🔑 Buy App License Key ($9)",
+      btn_copy: "Copy 4K Image to Clipboard",
+      btn_export_pro: "✦ Export 4K Ultra HD (License Key Required)",
+      ext_title: "AuraShot Extension App — 1-Click Live Webpage Capture (Licensed Edition)",
+      ext_desc: "Purchase on Gumroad for instant automated delivery of the Extension installer (.zip) + your personal App License Key (max 2 devices).",
+      btn_dl_ext: "🛒 Buy Extension App + Key ($9)",
+      btn_buy_app_key: "✦ Buy Web + App Bundle ($15)",
       price_title: "Choose Your License Key Edition",
       price_sub: "One-time payment • Instant automated license delivery via Gumroad • Protected up to 2 devices per key.",
       one_time: "/ one-time lifetime",
@@ -119,8 +117,8 @@
       enter_key_now: "Click here to activate your key →",
       modal_title: "Activate AuraShot Pro License",
       btn_verify_key: "Verify & Unlock Pro Now",
-      free_pill: "FREE • Enter Pro Key",
-      pro_pill: "PRO ACTIVE"
+      free_pill: "🔒 LOCKED • Enter Key",
+      pro_pill: "✓ PRO UNLOCKED"
     }
   };
 
@@ -434,25 +432,36 @@
       }
     });
 
-    // 6. Watermark Logic (Enforces Free vs Pro!)
+    // 6. Anti-Theft Full Diagonal Security Grid when Locked (Zero Free Usage!)
     if (showFreeWatermark) {
-      // Free Tier Watermark Badge + Diagonal subtle stamp
-      const badgeText = "Made with AuraShot Free • Unlock Pro to remove";
       c.save();
-      c.font = "bold 14px Segoe UI, sans-serif";
+      c.fillStyle = "rgba(8, 10, 18, 0.24)";
+      c.fillRect(0, 0, totalW, totalH);
+
+      c.translate(totalW / 2, totalH / 2);
+      c.rotate(-Math.PI / 7);
+      c.font = "900 26px Segoe UI, sans-serif";
+      c.fillStyle = "rgba(255, 255, 255, 0.34)";
+      c.textAlign = "center";
+      for (let gy = -totalH; gy <= totalH; gy += 130) {
+        for (let gx = -totalW; gx <= totalW; gx += 620) {
+          c.fillText("🔒 LOCKED PREVIEW • BUY KEY AT TANTRUM46.GUMROAD.COM", gx, gy);
+        }
+      }
+      c.restore();
+
+      const badgeText = "🔒 BẢN XEM TRƯỚC ĐANG KHÓA • MUA LICENSE KEY ĐỂ MỞ KHÓA & XUẤT 4K";
+      c.save();
+      c.font = "bold 15px Segoe UI, sans-serif";
       const tw = c.measureText(badgeText).width;
-      const bx = totalW - tw - 38;
-      const by = totalH - 42;
+      const bx = Math.round((totalW - (tw + 28)) / 2);
+      const by = totalH - 48;
 
-      c.fillStyle = "rgba(8, 10, 18, 0.82)";
-      roundRect(c, bx, by, tw + 24, 30, 8);
+      c.fillStyle = "rgba(220, 38, 38, 0.92)";
+      roundRect(c, bx, by, tw + 28, 34, 9);
       c.fill();
-      c.strokeStyle = "rgba(255,255,255,0.28)";
-      c.lineWidth = 1;
-      c.stroke();
-
-      c.fillStyle = "#f8fafc";
-      c.fillText(badgeText, bx + 12, by + 20);
+      c.fillStyle = "#ffffff";
+      c.fillText(badgeText, bx + 14, by + 22);
       c.restore();
     } else if (state.customBrand.trim()) {
       // Pro Custom Brand Signature
@@ -631,7 +640,7 @@
     } else {
       pill.classList.remove("is-pro");
       badgeText.textContent = dict.free_pill;
-      qualityInd.textContent = state.lang === "vi" ? "1x Standard • Có Watermark" : "1x Standard • Watermarked";
+      qualityInd.textContent = state.lang === "vi" ? "🔒 Đang khóa xuất ảnh • Cần License Key" : "🔒 Export Locked • License Key Required";
       qualityInd.classList.remove("is-pro");
       document.getElementById("blurProTag").classList.remove("hidden");
       document.getElementById("licenseActiveBox").classList.add("hidden");
@@ -838,7 +847,17 @@
     refreshCanvas();
   });
 
-  // Export Handlers
+  // Block Right-Click Save & Drag on Canvas when Locked
+  canvas.addEventListener("contextmenu", e => {
+    if (!guard.isProActive()) {
+      e.preventDefault();
+      showToast(state.lang === "vi" ? "🔒 Vui lòng nhập License Key để xuất và lưu ảnh!" : "🔒 Enter your License Key to export images!");
+      openLicenseModal();
+    }
+  });
+  canvas.addEventListener("dragstart", e => e.preventDefault());
+
+  // Export Handlers (100% Paid License Key Required)
   function downloadCanvas(scaleFactor, forceWatermark, suffix) {
     const out = document.createElement("canvas");
     renderScene(out, scaleFactor, forceWatermark);
@@ -848,31 +867,31 @@
     link.click();
   }
 
-  document.getElementById("exportFreeBtn").addEventListener("click", () => {
-    downloadCanvas(1, true, "preview");
-    showToast(state.lang === "vi" ? "Đã tải ảnh 1x (Bản dùng thử có dấu)" : "Downloaded 1x watermarked preview");
-  });
-
   document.getElementById("exportProBtn").addEventListener("click", () => {
     if (!guard.isProActive()) {
+      showToast(state.lang === "vi" ? "🔒 Bạn cần mua và nhập License Key để tải ảnh!" : "🔒 Please purchase and enter a License Key to export!");
       openLicenseModal();
       return;
     }
     downloadCanvas(2.4, false, "4k-pro");
-    showToast(state.lang === "vi" ? "✦ Đã xuất ảnh 4K Ultra HD không dấu!" : "✦ Exported 4K Ultra HD clean PNG!");
+    showToast(state.lang === "vi" ? "✦ Đã xuất ảnh 4K Ultra HD!" : "✦ Exported 4K Ultra HD PNG!");
   });
 
   document.getElementById("copyClipboardBtn").addEventListener("click", async () => {
+    if (!guard.isProActive()) {
+      showToast(state.lang === "vi" ? "🔒 Cần nhập License Key để copy ảnh!" : "🔒 License Key required to copy image!");
+      openLicenseModal();
+      return;
+    }
     try {
-      const isPro = guard.isProActive();
       const out = document.createElement("canvas");
-      renderScene(out, isPro ? 2 : 1, !isPro);
+      renderScene(out, 2, false);
       out.toBlob(async blob => {
         await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]);
-        showToast(state.lang === "vi" ? "Đã copy ảnh vào Clipboard!" : "Copied image to Clipboard!");
+        showToast(state.lang === "vi" ? "Đã copy ảnh 4K vào Clipboard!" : "Copied 4K image to Clipboard!");
       });
     } catch {
-      showToast(state.lang === "vi" ? "Trình duyệt không hỗ trợ copy trực tiếp, hãy bấm Tải ảnh." : "Clipboard blocked, please use Download.");
+      showToast(state.lang === "vi" ? "Trình duyệt chặn Clipboard, hãy bấm nút Xuất ảnh 4K." : "Clipboard blocked, please use Export 4K.");
     }
   });
 
