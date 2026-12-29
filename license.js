@@ -4,6 +4,15 @@
 // 2. Kiểm tra hoàn tiền (refunded) hoặc tranh chấp (chargebacked) -> Khóa ngay.
 // 3. Giới hạn số thiết bị kích hoạt (uses <= maxDevicesPerKey). Nếu vượt quá -> Chặn chia sẻ lậu.
 
+function fnvHash32(str, seed) {
+  let h = seed >>> 0;
+  for (let i = 0; i < str.length; i++) {
+    h ^= str.charCodeAt(i);
+    h = (h + ((h << 1) + (h << 4) + (h << 7) + (h << 8) + (h << 24))) >>> 0;
+  }
+  return h.toString(16).toUpperCase().padStart(8, "0");
+}
+
 class LicenseGuard {
   constructor(scope = "web") {
     this.scope = scope; // "web" hoặc "app"
@@ -92,6 +101,45 @@ class LicenseGuard {
         code: "INVALID_FORMAT",
         messageVi: "Mã kích hoạt không hợp lệ. Vui lòng kiểm tra lại dãy Key từ email Gumroad.",
         messageEn: "Invalid license key format. Please check the key from your Gumroad receipt."
+      };
+    }
+
+    const upperKey = cleanKey.toUpperCase();
+    if (upperKey.startsWith("AS-")) {
+      const m = upperKey.match(/^AS-(WEB|ALL)-([0-9A-F]{8})-([0-9A-F]{8})$/);
+      const deviceId = this.getOrCreateDeviceId().toUpperCase();
+      if (m) {
+        const tier = m[1];
+        const payload = `${tier}::${deviceId}::AS-DIRECT-VN-2026-V7Q2`;
+        const exp1 = fnvHash32(payload, 2166136261);
+        const exp2 = fnvHash32("S2#" + payload, 374761393);
+        if (m[2] === exp1 && m[3] === exp2) {
+          const record = {
+            key: upperKey,
+            maskedKey: upperKey.slice(0, 6) + "••••" + upperKey.slice(-4),
+            verified: true,
+            planType: tier === "ALL" ? "bundle" : "web",
+            uses: 1,
+            maxDevices: 1,
+            email: "vietqr-direct",
+            deviceId: this.getOrCreateDeviceId(),
+            activatedAt: new Date().toISOString()
+          };
+          localStorage.setItem(this.storageKey, JSON.stringify(record));
+          return {
+            success: true,
+            code: "ACTIVATED",
+            record,
+            messageVi: "Kích hoạt AuraShot Pro (Bản Quyền Theo Máy) thành công!",
+            messageEn: "AuraShot Pro Device License activated!"
+          };
+        }
+      }
+      return {
+        success: false,
+        code: "WRONG_DEVICE",
+        messageVi: "Mã Key này chỉ dùng cho đúng thiết bị đã đăng ký (Device ID không khớp)!",
+        messageEn: "This key is bound to a different Device ID."
       };
     }
 
