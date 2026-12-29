@@ -1,5 +1,5 @@
-const CACHE_NAME = "aurashot-v4-network-first";
-const ASSETS = ["./", "./index.html", "./styles.css", "./config.js", "./license.js", "./app.js"];
+const CACHE_NAME = "aurashot-v5-network-first";
+const ASSETS = ["./", "./index.html", "./styles.css", "./config.js", "./license.js", "./app.js", "./vietqr.js"];
 
 self.addEventListener("install", e => {
   self.skipWaiting();
@@ -15,7 +15,7 @@ self.addEventListener("activate", e => {
 });
 
 self.addEventListener("fetch", e => {
-  if (e.request.method !== "GET" || e.request.url.includes("api.gumroad.com")) return;
+  if (e.request.method !== "GET" || e.request.url.includes("api.gumroad.com") || e.request.url.includes("img.vietqr.io")) return;
   e.respondWith(
     fetch(e.request)
       .then(res => {
